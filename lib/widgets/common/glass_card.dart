@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 class GlassCard extends StatelessWidget {
   final Widget child;
@@ -9,9 +8,6 @@ class GlassCard extends StatelessWidget {
   final double? height;
   final VoidCallback? onTap;
   final bool interactive;
-  final double? borderRadius;
-  final Color? backgroundColor;
-  final Color? borderColor;
 
   const GlassCard({
     super.key,
@@ -22,9 +18,6 @@ class GlassCard extends StatelessWidget {
     this.height,
     this.onTap,
     this.interactive = false,
-    this.borderRadius,
-    this.backgroundColor,
-    this.borderColor,
   });
 
   @override
@@ -35,30 +28,17 @@ class GlassCard extends StatelessWidget {
       margin: margin,
       padding: padding ?? const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: backgroundColor ?? Colors.white.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(borderRadius ?? 16),
+        color: Colors.white.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: borderColor ?? Colors.white.withOpacity(0.15),
+          color: Colors.white.withOpacity(0.2),
           width: 1,
-        ),
-        gradient: LinearGradient(
-          colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-          BoxShadow(
-            color: Colors.white.withOpacity(0.05),
-            blurRadius: 1,
-            offset: const Offset(0, 1),
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -66,22 +46,15 @@ class GlassCard extends StatelessWidget {
     );
 
     if (onTap != null || interactive) {
-      return Material(
-        color: Colors.transparent,
-        child: InkWell(
+      return GestureDetector(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(borderRadius ?? 16),
-        splashColor: Colors.white.withOpacity(0.1),
-        highlightColor: Colors.white.withOpacity(0.05),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
           child: card,
-      ),
-      ).animate()
-        .fadeIn(duration: 300.ms)
-        .slideY(begin: 0.1, end: 0, duration: 300.ms, curve: Curves.easeOut);
+        ),
+      );
     }
 
-    return card.animate()
-      .fadeIn(duration: 300.ms)
-      .slideY(begin: 0.1, end: 0, duration: 300.ms, curve: Curves.easeOut);
+    return card;
   }
 }

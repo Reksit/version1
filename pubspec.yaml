@@ -33,13 +33,13 @@ dependencies:
 
   # UI & Navigation
   cupertino_icons: ^1.0.8
-  go_router: ^14.8.1
+  go_router: ^14.3.0
   google_fonts: ^6.2.1
   flutter_animate: ^4.5.0
   lottie: ^3.1.2
   
   # State Management
-  flutter_riverpod: ^2.6.1
+  provider: ^6.1.2
   
   # Network & API
   dio: ^5.7.0
@@ -85,6 +85,7 @@ dependencies:
   
   # Notifications
   flutter_local_notifications: ^17.2.3
+  fluttertoast: ^8.2.8
   
   # Animation & Icons
   flutter_svg: ^2.0.10+1
@@ -107,7 +108,6 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/animations/
-    - assets/lottie/
   
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

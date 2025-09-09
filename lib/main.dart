@@ -1,26 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
 
 import 'core/app_theme.dart';
 import 'core/routes.dart';
 import 'providers/auth_provider.dart';
-import 'providers/assessment_provider.dart';
-import 'providers/task_provider.dart';
-import 'providers/chat_provider.dart';
-import 'providers/alumni_provider.dart';
-import 'providers/events_provider.dart';
-import 'providers/connection_provider.dart';
-import 'providers/management_provider.dart';
+import 'providers/toast_provider.dart';
+import 'providers/notification_provider.dart';
 import 'services/notification_service.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize Hive
-  await Hive.initFlutter();
   
   // Initialize notifications
   try {
@@ -39,28 +30,32 @@ void main() async {
     ),
   );
   
-  runApp(ProviderScope(child: const CampusConnectApp()));
+  runApp(const EduConnectApp());
 }
 
-class CampusConnectApp extends ConsumerWidget {
-  const CampusConnectApp({super.key});
+class EduConnectApp extends StatelessWidget {
+  const EduConnectApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) {
-        return MaterialApp.router(
-          title: 'Campus Connect',
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: ThemeMode.dark,
-          routerConfig: AppRoutes.router,
-        );
-      },
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => ToastProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
+      ],
+      child: Consumer<AuthProvider>(
+        builder: (context, authProvider, _) {
+          return MaterialApp.router(
+            title: 'EduConnect',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: ThemeMode.system,
+            routerConfig: AppRoutes.router,
+          );
+        },
+      ),
     );
   }
 }
