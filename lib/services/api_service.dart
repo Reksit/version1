@@ -1233,6 +1233,99 @@ class ApiService {
     }
   }
 
+  // Additional Event APIs matching website exactly
+  Future<Map<String, dynamic>> createEvent(Map<String, dynamic> eventData) async {
+    try {
+      final response = await _dio.post('/events', data: eventData);
+      return response.data ?? {};
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<String> deleteEvent(String eventId) async {
+    try {
+      final response = await _dio.delete('/events/$eventId');
+      return response.data.toString();
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<Map<String, dynamic>> updateEvent(String eventId, Map<String, dynamic> eventData) async {
+    try {
+      final response = await _dio.put('/events/$eventId', data: eventData);
+      return response.data ?? {};
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // Connection APIs matching website exactly
+  Future<List<Map<String, dynamic>>> getMyConnections() async {
+    try {
+      final response = await _dio.get('/connections/my');
+      return List<Map<String, dynamic>>.from(response.data ?? []);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> getSentConnectionRequests() async {
+    try {
+      final response = await _dio.get('/connections/sent');
+      return List<Map<String, dynamic>>.from(response.data ?? []);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> getConnectionSuggestions() async {
+    try {
+      final response = await _dio.get('/connections/suggestions');
+      return List<Map<String, dynamic>>.from(response.data ?? []);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // Resume Builder APIs matching website exactly
+  Future<Map<String, dynamic>> buildResume(Map<String, dynamic> resumeData) async {
+    try {
+      final response = await _dio.post('/resumes/build', data: resumeData);
+      return response.data ?? {};
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> getResumeTemplates() async {
+    try {
+      final response = await _dio.get('/resumes/templates');
+      return List<Map<String, dynamic>>.from(response.data ?? []);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<Map<String, dynamic>> previewResume(String resumeId) async {
+    try {
+      final response = await _dio.get('/resumes/$resumeId/preview');
+      return response.data ?? {};
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Future<String> downloadResume(String resumeId, String format) async {
+    try {
+      final response = await _dio.get('/resumes/$resumeId/download?format=$format');
+      return response.data['downloadUrl'] ?? '';
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
   String _handleError(dynamic error) {
     if (error is DioException) {
       // Enhanced error handling matching website patterns
